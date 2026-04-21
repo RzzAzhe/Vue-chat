@@ -404,6 +404,10 @@ const mutations = {
             state.moments[index].likes++
         }
     },
+    // 添加评论
+    addComment (state, { momentIndex, comment }) {
+        state.moments[momentIndex].comments.push(comment)
+    },
     // 切换设置菜单显示状态
     toggleSettingsMenu (state) {
         state.showSettingsMenu = !state.showSettingsMenu

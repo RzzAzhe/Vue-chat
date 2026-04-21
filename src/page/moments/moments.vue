@@ -17,9 +17,33 @@
           </div>
           <div class="moment-time">
             <span>{{ formatTime(moment.time) }}</span>
-            <span class="like-btn" @click="toggleLike(moment, index)">
-              <i class="iconfont" :class="moment.isLiked ? 'icon-like' : 'icon-heart'"></i>
-            </span>
+            <div class="action-wrapper">
+              <div class="like-btn" @click="toggleActionMenu(index)">
+                <i class="iconfont icon-dot"></i>
+              </div>
+              <div class="action-menu" v-if="showActionMenuIndex === index">
+                <div class="action-item" @click="handleLike(moment, index)">
+                  <i class="iconfont" :class="moment.isLiked ? 'icon-heart' : 'icon-like'"></i>
+                  <span>{{ moment.isLiked ? '取消赞' : '赞' }}</span>
+                </div>
+                <div class="action-item" @click="showCommentInput(index)">
+                  <i class="iconfont icon-comment"></i>
+                  <span>评论</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="comment-input-wrapper" v-if="showCommentInputIndex === index">
+            <input
+              type="text"
+              class="comment-input"
+              :ref="'commentInput-' + index"
+              v-model="commentText"
+              placeholder="评论..."
+              @keyup.enter="submitComment(moment, index)"
+              @blur="hideCommentInputDelayed"
+            >
+            <button class="send-btn" @click="submitComment(moment, index)">发送</button>
           </div>
           <div class="moment-actions" v-if="moment.likes > 0 || moment.comments.length > 0">
             <div class="likes" v-if="moment.likes > 0">
@@ -40,8 +64,16 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapActions } from 'vuex'
 export default {
+  data() {
+    return {
+      showActionMenuIndex: -1,
+      showCommentInputIndex: -1,
+      commentText: '',
+      hideCommentTimer: null
+    }
+  },
   computed: {
     ...mapState([
       'user',
@@ -49,6 +81,9 @@ export default {
     ])
   },
   methods: {
+    ...mapActions([
+      'toggleLike'
+    ]),
     formatTime(time) {
       const now = new Date()
       const diff = now - new Date(time)
@@ -64,8 +99,56 @@ export default {
       const date = new Date(time)
       return `${date.getMonth() + 1}月${date.getDate()}日`
     },
-    toggleLike(moment, index) {
+    toggleActionMenu(index) {
+      if (this.showActionMenuIndex === index) {
+        this.showActionMenuIndex = -1
+      } else {
+        this.showActionMenuIndex = index
+      }
+    },
+    handleLike(moment, index) {
       this.$store.commit('toggleLike', index)
+      this.showActionMenuIndex = -1
+    },
+    showCommentInput(index) {
+      this.showActionMenuIndex = -1
+      this.showCommentInputIndex = index
+      this.commentText = ''
+      this.$nextTick(() => {
+        const input = this.$refs['commentInput-' + index]
+        if (input) {
+          input.focus()
+        }
+      })
+    },
+    hideCommentInputDelayed() {
+      this.hideCommentTimer = setTimeout(() => {
+        this.showCommentInputIndex = -1
+        this.commentText = ''
+      }, 200)
+    },
+    submitComment(moment, index) {
+      if (this.hideCommentTimer) {
+        clearTimeout(this.hideCommentTimer)
+        this.hideCommentTimer = null
+      }
+      
+      const text = this.commentText.trim()
+      if (!text) {
+        this.showCommentInputIndex = -1
+        return
+      }
+      
+      this.$store.commit('addComment', {
+        momentIndex: index,
+        comment: {
+          name: this.user.name,
+          content: text
+        }
+      })
+      
+      this.commentText = ''
+      this.showCommentInputIndex = -1
     }
   }
 }
@@ -156,18 +239,92 @@ export default {
   color #b2b2b2
   margin-top 5px
 
+.action-wrapper
+  position relative
+  display flex
+  align-items center
+
 .like-btn
   cursor pointer
   color #b2b2b2
   font-size 14px
+  padding 4px 8px
+  border-radius 4px
   &:hover
     color #576b95
+    background-color #f0f0f0
+  .iconfont
+    font-size 16px
+
+.action-menu
+  position absolute
+  right 0
+  top 100%
+  margin-top 4px
+  background-color #4c4c4c
+  border-radius 4px
+  display flex
+  padding 4px 8px
+  z-index 10
+  &::before
+    content ''
+    position absolute
+    right 12px
+    top -6px
+    border-left 6px solid transparent
+    border-right 6px solid transparent
+    border-bottom 6px solid #4c4c4c
+
+.action-item
+  display flex
+  align-items center
+  padding 4px 12px
+  cursor pointer
+  color #fff
+  font-size 13px
+  &:hover
+    background-color #5a5a5a
+  .iconfont
+    margin-right 6px
+    font-size 14px
+
+.comment-input-wrapper
+  display flex
+  align-items center
+  margin-top 8px
+  padding 8px
+  background-color #f7f7f7
+  border-radius 4px
+
+.comment-input
+  flex 1
+  height 32px
+  padding 0 10px
+  border 1px solid #e5e5e5
+  border-radius 4px
+  font-size 14px
+  outline none
+  &:focus
+    border-color #576b95
+
+.send-btn
+  height 32px
+  padding 0 16px
+  margin-left 8px
+  background-color #576b95
+  color #fff
+  border none
+  border-radius 4px
+  font-size 14px
+  cursor pointer
+  &:hover
+    background-color #4a5f85
 
 .moment-actions
   background-color #f7f7f7
   border-radius 4px
   padding 5px 10px
-  margin-top 5px
+  margin-top 8px
 
 .likes
   display flex
@@ -178,6 +335,7 @@ export default {
   .iconfont
     margin-right 4px
     font-size 12px
+    color #fa5151
 
 .comments
   border-top 1px solid #e5e5e5
