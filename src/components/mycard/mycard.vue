@@ -135,8 +135,8 @@ export default {
 	            opacity 1
 
 .camera-icon
-  width 32px
-  height 32px
+  width 26px
+  height 26px
   border 2px solid rgb(173,174,175)
   border-radius 50%
   display flex
@@ -146,16 +146,16 @@ export default {
   transition all 0.2s
 
 .camera-body
-  width 18px
-  height 14px
+  width 14px
+  height 11px
   background-color rgb(173,174,175)
   border-radius 2px
   position relative
   transition all 0.2s
 
 .camera-lens
-  width 8px
-  height 8px
+  width 6px
+  height 6px
   background-color rgb(173,174,175)
   border-radius 50%
   position absolute
@@ -166,8 +166,8 @@ export default {
   &::before
     content ''
     position absolute
-    width 4px
-    height 4px
+    width 3px
+    height 3px
     background-color #2b2c2f
     border-radius 50%
     top 50%
@@ -176,12 +176,12 @@ export default {
     transition all 0.2s
 
 .camera-flash
-  width 4px
-  height 4px
+  width 3px
+  height 3px
   background-color #2b2c2f
   position absolute
-  top 2px
-  right 2px
+  top 1px
+  right 1px
   border-radius 1px
 
 	footer

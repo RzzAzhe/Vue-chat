@@ -314,11 +314,117 @@ const state = {
         },
         {
             id: 5,
+            type: 'audio',
+            title: '英语听力练习.mp3',
+            description: 'VOA慢速英语听力材料',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 8),
+            source: '学习群'
+        },
+        {
+            id: 6,
+            type: 'video',
+            title: 'Vue.js入门教程.mp4',
+            description: '从零基础到实战项目',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 9),
+            source: '大飞哥'
+        },
+        {
+            id: 7,
             type: 'location',
             title: '黄山风景区',
             description: '安徽省黄山市黄山区',
             time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 10),
             source: 'Amor'
+        },
+        {
+            id: 8,
+            type: 'text',
+            title: 'CSS Flexbox 布局指南',
+            description: '全面解析Flex布局的各种属性和用法，包括容器属性和项目属性',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 1),
+            source: '橘子'
+        },
+        {
+            id: 9,
+            type: 'image',
+            title: '架构设计图',
+            description: '微服务架构设计示意图',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 5),
+            source: '大飞哥',
+            preview: 'static/images/microzz.jpg'
+        },
+        {
+            id: 10,
+            type: 'link',
+            title: 'GitHub 高级搜索技巧',
+            description: '如何高效地在GitHub上搜索代码和项目',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 2),
+            source: '技术博客'
+        },
+        {
+            id: 11,
+            type: 'file',
+            title: 'API接口文档.pdf',
+            description: 'RESTful API 设计规范和接口说明',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 5),
+            source: '产品经理'
+        },
+        {
+            id: 12,
+            type: 'audio',
+            title: 'podcast_tech_news.mp3',
+            description: '最新科技资讯播客节目',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 6),
+            source: '订阅频道'
+        },
+        {
+            id: 13,
+            type: 'video',
+            title: 'React Hooks 详解.mp4',
+            description: '深入理解 useState, useEffect 等常用 Hooks',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 11),
+            source: '在线课程'
+        },
+        {
+            id: 14,
+            type: 'location',
+            title: '北京故宫博物院',
+            description: '北京市东城区景山前街4号',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 12),
+            source: '旅行攻略'
+        },
+        {
+            id: 15,
+            type: 'text',
+            title: 'Git 常用命令速查表',
+            description: '收录了Git最常用的命令和操作场景，包括分支管理、远程仓库、回滚操作等',
+            time: new Date(now.getTime() - 1000 * 60 * 30),
+            source: '自己'
+        },
+        {
+            id: 16,
+            type: 'image',
+            title: 'UI设计稿',
+            description: '移动端首页设计稿预览',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 3),
+            source: '设计师',
+            preview: 'static/images/orange.jpg'
+        },
+        {
+            id: 17,
+            type: 'link',
+            title: 'MDN Web 文档',
+            description: 'Web开发技术权威参考文档',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 4),
+            source: '书签'
+        },
+        {
+            id: 18,
+            type: 'file',
+            title: '年终总结.pptx',
+            description: '2024年度工作总结和2025年度计划',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 15),
+            source: '自己'
         }
     ],
     // 设置菜单状态
