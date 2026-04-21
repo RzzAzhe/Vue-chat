@@ -5,13 +5,33 @@
 	    	<img :src="user.img" class="avatar">
 	    </header>
 	    <div class="navbar" @click="clearSearch">
-	         <router-link to="/chat" class="icon iconfont icon-msg" ></router-link>
-	         <router-link to="/friend" class="icon iconfont icon-friend"></router-link>
-	         <router-link to="/my" class="icon iconfont icon-collection"></router-link>
+	         <router-link to="/chat" class="icon iconfont icon-msg" title="消息"></router-link>
+	         <router-link to="/friend" class="icon iconfont icon-friend" title="通讯录"></router-link>
+	         <router-link to="/collection" class="icon iconfont icon-collection" title="收藏"></router-link>
+	         <router-link to="/moments" class="icon iconfont icon-look" title="朋友圈"></router-link>
 	    </div>
-	    <footer>
+	    <footer @click="toggleMenu">
 	        <i class="icon iconfont icon-more"></i>
 	    </footer>
+	    <div class="settings-menu" v-if="showSettingsMenu" @click.stop>
+	        <div class="menu-item" @click="openSettings">
+	            <i class="iconfont icon-settings"></i>
+	            <span>设置</span>
+	        </div>
+	        <div class="menu-item" @click="openAbout">
+	            <i class="iconfont icon-about"></i>
+	            <span>关于</span>
+	        </div>
+	        <div class="menu-item" @click="openFeedback">
+	            <i class="iconfont icon-feedback"></i>
+	            <span>意见反馈</span>
+	        </div>
+	        <div class="menu-item" @click="logout">
+	            <i class="iconfont icon-logout"></i>
+	            <span>退出登录</span>
+	        </div>
+	    </div>
+	    <div class="menu-overlay" v-if="showSettingsMenu" @click="closeMenu"></div>
 	</div>
 </template>
 
@@ -21,11 +41,36 @@ export default {
     computed: {
        ...mapState([
        	  'user',
+       	  'showSettingsMenu'
        ])
     },
     methods: {
     	clearSearch() {
     		this.$store.dispatch('search', '')
+    	},
+    	toggleMenu() {
+    		this.$store.dispatch('toggleSettingsMenu')
+    	},
+    	closeMenu() {
+    		this.$store.dispatch('closeSettingsMenu')
+    	},
+    	openSettings() {
+    		alert('设置功能开发中...')
+    		this.closeMenu()
+    	},
+    	openAbout() {
+    		alert('关于：Vue Chat v1.0\n一个仿照微信的聊天应用')
+    		this.closeMenu()
+    	},
+    	openFeedback() {
+    		alert('意见反馈功能开发中...')
+    		this.closeMenu()
+    	},
+    	logout() {
+    		if(confirm('确定要退出登录吗？')) {
+    			alert('已退出登录')
+    		}
+    		this.closeMenu()
     	}
     }
 }
@@ -42,13 +87,14 @@ export default {
 	    height: 36px
 	    margin: 20px 12px 0 12px
 	    border-radius: 2px
+	    cursor: pointer
     .navbar
         width: 100%
         text-align: center
 	    .icon
 	        display: inline-block
 	        font-size: 26px
-	        margin-top: 28px
+	        margin-top: 20px
 	        padding: 0 16px
 	        box-sizing: border-box
 	        color: rgb(173,174,175)
@@ -57,7 +103,7 @@ export default {
 	        &.active
 	            color: rgb(0,220,65)
 	        &:hover
-	            opacity: 1;
+	            opacity: 1
 	    .icon-msg,.icon-more
 	        font-size: 22px
 	    .icon-msg
@@ -67,4 +113,56 @@ export default {
 	    bottom: 20px
 	    width: 100%
 	    text-align: center
+	    cursor: pointer
+	    .icon
+	        font-size: 24px
+	        color: rgb(173,174,175)
+	        &:hover
+	            color: rgb(0,220,65)
+
+.settings-menu
+    position: absolute
+    bottom: 60px
+    left: 70px
+    background: #fff
+    border-radius: 4px
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15)
+    z-index: 100
+    min-width: 150px
+    &::before
+        content: ''
+        position: absolute
+        left: -8px
+        bottom: 15px
+        width: 0
+        height: 0
+        border-top: 6px solid transparent
+        border-bottom: 6px solid transparent
+        border-right: 8px solid #fff
+
+.menu-item
+    display: flex
+    align-items: center
+    padding: 12px 16px
+    cursor: pointer
+    border-bottom: 1px solid #f0f0f0
+    &:last-child
+        border-bottom: none
+    &:hover
+        background: #f5f5f5
+    .iconfont
+        margin-right: 10px
+        font-size: 16px
+        color: #666
+    span
+        font-size: 14px
+        color: #333
+
+.menu-overlay
+    position: fixed
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    z-index: 99
 </style>

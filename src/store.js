@@ -220,7 +220,109 @@ const state = {
     // 得知当前选择的是哪个对话
     selectId: 1,
     // 得知当前选择的是哪个好友
-    selectFriendId: 0
+    selectFriendId: 0,
+    // 朋友圈数据
+    moments: [
+        {
+            id: 1,
+            avatar: 'static/images/mother.jpg',
+            name: '妈咪',
+            content: '今天天气真好，出去晒晒太阳，心情都变好了！生活就是要这样，简简单单才是真。',
+            images: [],
+            time: new Date(now.getTime() - 1000 * 60 * 30),
+            likes: 5,
+            isLiked: false,
+            comments: [
+                { name: 'ratel', content: '说得对！' },
+                { name: 'Amor', content: '羡慕你有这么好的心情~' }
+            ]
+        },
+        {
+            id: 2,
+            avatar: 'static/images/vue.jpg',
+            name: '机器人',
+            content: '今天学习了Vue.js，框架真的很强大！分享一下今天的成果，继续加油！',
+            images: ['static/images/vue.jpg'],
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 2),
+            likes: 12,
+            isLiked: true,
+            comments: [
+                { name: '大飞哥', content: '加油，一起学习！' },
+                { name: '橘子', content: 'Vue确实很好用' }
+            ]
+        },
+        {
+            id: 3,
+            avatar: 'static/images/小姨妈.jpg',
+            name: 'Amor',
+            content: '周末去爬山了，风景太美了！分享几张照片，大家有机会也可以去看看~',
+            images: ['static/images/Guai.jpg', 'static/images/microzz.jpg', 'static/images/orange.jpg'],
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24),
+            likes: 23,
+            isLiked: false,
+            comments: [
+                { name: '妈咪', content: '风景不错！在哪？' },
+                { name: 'Amor', content: '在黄山，下次一起去！' }
+            ]
+        },
+        {
+            id: 4,
+            avatar: 'static/images/大飞哥.jpg',
+            name: '大飞哥',
+            content: '技术分享：深入理解JavaScript闭包。闭包是JavaScript中非常重要的概念，掌握它对于理解JS的作用域和变量生命周期至关重要。',
+            images: [],
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 2),
+            likes: 8,
+            isLiked: true,
+            comments: []
+        }
+    ],
+    // 收藏数据
+    collections: [
+        {
+            id: 1,
+            type: 'text',
+            title: 'JavaScript经典面试题汇总',
+            description: '包含闭包、原型链、异步等核心知识点，面试必备！',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 2),
+            source: '大飞哥'
+        },
+        {
+            id: 2,
+            type: 'image',
+            title: '学习笔记截图',
+            description: 'Vue.js生命周期钩子函数总结',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24),
+            source: '机器人',
+            preview: 'static/images/vue.jpg'
+        },
+        {
+            id: 3,
+            type: 'link',
+            title: 'Vue.js 官方文档',
+            description: '渐进式JavaScript框架，用于构建用户界面',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 3),
+            source: '网页'
+        },
+        {
+            id: 4,
+            type: 'file',
+            title: '项目需求文档.docx',
+            description: '2024年度项目规划和需求说明',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 7),
+            source: '工作群'
+        },
+        {
+            id: 5,
+            type: 'location',
+            title: '黄山风景区',
+            description: '安徽省黄山市黄山区',
+            time: new Date(now.getTime() - 1000 * 60 * 60 * 24 * 10),
+            source: 'Amor'
+        }
+    ],
+    // 设置菜单状态
+    showSettingsMenu: false
 }
 
 const mutations = {
@@ -291,6 +393,24 @@ const mutations = {
             state.selectId = msg.index
             router.push({ path: '/chat'})
         }
+    },
+    // 切换朋友圈点赞状态
+    toggleLike (state, index) {
+        if (state.moments[index].isLiked) {
+            state.moments[index].isLiked = false
+            state.moments[index].likes--
+        } else {
+            state.moments[index].isLiked = true
+            state.moments[index].likes++
+        }
+    },
+    // 切换设置菜单显示状态
+    toggleSettingsMenu (state) {
+        state.showSettingsMenu = !state.showSettingsMenu
+    },
+    // 关闭设置菜单
+    closeSettingsMenu (state) {
+        state.showSettingsMenu = false
     }
 }
 const getters = {
@@ -330,7 +450,10 @@ const actions = {
     selectFriend: ({ commit }, value) => commit('selectFriend', value),
     sendMessage: ({ commit }, msg) => commit('sendMessage', msg),
     send: ({ commit }) => commit('send'),
-    initData: ({ commit }) => commit('initData')
+    initData: ({ commit }) => commit('initData'),
+    toggleLike: ({ commit }, index) => commit('toggleLike', index),
+    toggleSettingsMenu: ({ commit }) => commit('toggleSettingsMenu'),
+    closeSettingsMenu: ({ commit }) => commit('closeSettingsMenu')
 }
 const store = new Vuex.Store({
   state,
