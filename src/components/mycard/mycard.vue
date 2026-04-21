@@ -8,7 +8,14 @@
 	         <router-link to="/chat" class="icon iconfont icon-msg" title="消息"></router-link>
 	         <router-link to="/friend" class="icon iconfont icon-friend" title="通讯录"></router-link>
 	         <router-link to="/collection" class="icon iconfont icon-collection" title="收藏"></router-link>
-	         <router-link to="/moments" class="icon iconfont icon-look" title="朋友圈"></router-link>
+	         <router-link to="/moments" class="icon moments-camera" title="朋友圈">
+           <div class="camera-icon">
+             <div class="camera-body">
+               <div class="camera-lens"></div>
+               <div class="camera-flash"></div>
+             </div>
+           </div>
+         </router-link>
 	    </div>
 	    <footer @click="toggleMenu">
 	        <i class="icon iconfont icon-more"></i>
@@ -108,6 +115,75 @@ export default {
 	        font-size: 22px
 	    .icon-msg
 	        padding: 0 19px
+	    .moments-camera
+	        display inline-block
+	        margin-top 20px
+	        padding 0 16px
+	        box-sizing border-box
+	        cursor pointer
+	        &.active
+	          .camera-icon
+	            border-color rgb(0,220,65)
+	            .camera-body
+	              background-color rgb(0,220,65)
+	              .camera-lens
+	                background-color rgb(0,220,65)
+	                  &::before
+	                    background-color #fff
+	        &:hover
+	          .camera-icon
+	            opacity 1
+
+.camera-icon
+  width 32px
+  height 32px
+  border 2px solid rgb(173,174,175)
+  border-radius 50%
+  display flex
+  align-items center
+  justify-content center
+  opacity 0.8
+  transition all 0.2s
+
+.camera-body
+  width 18px
+  height 14px
+  background-color rgb(173,174,175)
+  border-radius 2px
+  position relative
+  transition all 0.2s
+
+.camera-lens
+  width 8px
+  height 8px
+  background-color rgb(173,174,175)
+  border-radius 50%
+  position absolute
+  top 50%
+  left 50%
+  transform translate(-50%, -50%)
+  transition all 0.2s
+  &::before
+    content ''
+    position absolute
+    width 4px
+    height 4px
+    background-color #2b2c2f
+    border-radius 50%
+    top 50%
+    left 50%
+    transform translate(-50%, -50%)
+    transition all 0.2s
+
+.camera-flash
+  width 4px
+  height 4px
+  background-color #2b2c2f
+  position absolute
+  top 2px
+  right 2px
+  border-radius 1px
+
 	footer
 	    position: absolute
 	    bottom: 20px
