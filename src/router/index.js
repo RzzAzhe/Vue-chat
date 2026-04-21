@@ -4,7 +4,6 @@ import Router from 'vue-router'
 Vue.use(Router)
 
 const router = new Router({
-// 共三个页面： 聊天页面，好友页面，个人简历分别对应一下路由
   routes: [
     {
       path: '/chat',
@@ -15,8 +14,12 @@ const router = new Router({
       component: require('@/page/friend/friend.vue')
     },
     {
-      path: '/my',
-      component: require('@/page/resume/resume.vue')
+      path: '/collection',
+      component: require('@/page/collection/collection.vue')
+    },
+    {
+      path: '/moments',
+      component: require('@/page/moments/moments.vue')
     }
   ],
   linkActiveClass: 'active'
