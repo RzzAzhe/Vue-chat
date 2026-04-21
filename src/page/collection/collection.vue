@@ -194,7 +194,7 @@ export default {
   overflow hidden
 
 .category-nav
-  width 100px
+  width 180px
   background-color #f7f7f7
   border-right 1px solid #e5e5e5
   overflow-y auto
@@ -202,12 +202,12 @@ export default {
 
 .category-item
   display flex
-  flex-direction column
+  flex-direction row
   align-items center
-  justify-content center
-  padding 15px 10px
+  justify-content flex-start
+  padding 10px 15px
   cursor pointer
-  font-size 12px
+  font-size 13px
   color #666
   border-left 3px solid transparent
   &.active
@@ -219,8 +219,8 @@ export default {
   &.active:hover
     background-color #fff
   .iconfont
-    font-size 24px
-    margin-bottom 6px
+    font-size 18px
+    margin-right 10px
 
 .content-area
   flex 1
@@ -234,7 +234,7 @@ export default {
 
 .collection-item
   display flex
-  padding 15px
+  padding 12px 15px
   background-color #fff
   border-bottom 1px solid #e5e5e5
   cursor pointer
@@ -242,14 +242,14 @@ export default {
     background-color #fafafa
 
 .item-icon
-  width 40px
-  height 40px
+  width 36px
+  height 36px
   border-radius 4px
   display flex
   align-items center
   justify-content center
-  margin-right 12px
-  font-size 20px
+  margin-right 10px
+  font-size 18px
   color #fff
   flex-shrink 0
   &.text
@@ -275,19 +275,19 @@ export default {
   justify-content center
 
 .item-title
-  font-size 15px
+  font-size 14px
   color #333
   line-height 1.4
   overflow hidden
   text-overflow ellipsis
   display -webkit-box
-  -webkit-line-clamp 2
+  -webkit-line-clamp 1
   -webkit-box-orient vertical
 
 .item-desc
-  font-size 13px
+  font-size 12px
   color #999
-  margin-top 4px
+  margin-top 3px
   overflow hidden
   text-overflow ellipsis
   white-space nowrap
@@ -295,12 +295,12 @@ export default {
 .item-meta
   display flex
   align-items center
-  margin-top 6px
-  font-size 12px
+  margin-top 4px
+  font-size 11px
   color #b2b2b2
 
 .item-time
-  margin-right 10px
+  margin-right 8px
 
 .item-source
   overflow hidden
@@ -308,9 +308,9 @@ export default {
   white-space nowrap
 
 .item-preview
-  width 50px
-  height 50px
-  margin-left 10px
+  width 44px
+  height 44px
+  margin-left 8px
   flex-shrink 0
 
 .preview-img
